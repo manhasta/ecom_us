@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home Page — EseLic</title>
+  <meta name="description" content="Home Page — Satisfying Mechanical Switch Fidget Keychains by EseLic" />
+  <link rel="icon" href="https://cdn.bettamax.com/prod/2026-07-06/OO3KFW-dasdasdasd-removebg-preview.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;1,400&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="btm-storefront-root">
+    <div id="site-header-mount"></div>
+
+    <main>
+      <section class="hero-section" id="section-1" aria-label="Featured promotions">
+        <div class="hero-carousel">
+          <div class="hero-track" id="hero-track"></div>
+          <button type="button" class="carousel-arrow carousel-arrow--prev" id="hero-prev" aria-label="Previous slide"></button>
+          <button type="button" class="carousel-arrow carousel-arrow--next" id="hero-next" aria-label="Next slide"></button>
+          <div class="carousel-dots carousel-dots--overlay" id="hero-dots" aria-label="Slide pagination"></div>
+        </div>
+      </section>
+
+      <section class="trust-heading-section" id="section-11">
+        <div class="trust-bar" id="section-14"></div>
+        <div class="section-heading-wrap">
+          <h1 class="section-heading">BEST SELLERS</h1>
+        </div>
+      </section>
+
+      <section class="bestsellers-section" id="section-2" aria-label="Best Sellers">
+        <div class="bestsellers-box">
+          <div class="bestsellers-carousel">
+            <div class="bestsellers-track" id="bestsellers-track"></div>
+            <button type="button" class="carousel-arrow carousel-arrow--prev" id="bs-prev" aria-label="Previous products"></button>
+            <button type="button" class="carousel-arrow carousel-arrow--next" id="bs-next" aria-label="Next products"></button>
+          </div>
+          <div class="carousel-dots" id="bs-dots" aria-label="Best sellers pagination"></div>
+        </div>
+      </section>
+
+      <section class="why-love-section" id="section-7">
+        <div class="why-love__media" id="why-love-media">
+          <button type="button" class="why-love__poster" id="why-love-play" aria-label="Play product video">
+            <img src="https://i.ytimg.com/vi/C4vK48SLzFI/maxresdefault.jpg" alt="EseLic Mechanical Switch Fidget Keychain Video" />
+            <span class="why-love__play-btn">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <polygon points="7,4 20,12 7,20" />
+              </svg>
+            </span>
+          </button>
+        </div>
+
+        <div class="why-love__content">
+          <h2 class="why-love__heading">Why You'll Love It</h2>
+          <div class="why-love__grid" id="why-love-grid"></div>
+        </div>
+      </section>
+
+      <section class="testimonials-section" id="section-5-2">
+        <h2 class="testimonials-heading">LOVED BY THOUSANDS</h2>
+        <div class="testimonials-grid" id="testimonials-grid"></div>
+      </section>
+
+      <section class="community-section" id="section-10">
+        <div class="community-inner">
+          <div class="community-gallery" id="community-gallery"></div>
+          <div class="community-content">
+            <h2 class="community-title">
+              Belong to Our
+              <span class="community-title__accent">Passionate</span>
+              Community
+            </h2>
+            <div class="community-socials" id="community-socials"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="site-footer-mount"></div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script>
+    (function initHomePage() {
+      renderSiteChrome('home');
+
+      const heroTrack = document.getElementById('hero-track');
+      const heroDots = document.getElementById('hero-dots');
+      document.getElementById('hero-prev').innerHTML = ESELIC_SVGS.chevronLeft;
+      document.getElementById('hero-next').innerHTML = ESELIC_SVGS.chevronRight;
+
+      heroTrack.innerHTML = ESELIC_ASSETS.heroBanners
+        .map(
+          (slide) => `
+          <a href="${slide.href}" class="hero-slide">
+            ${buildImgTag(slide.src, slide.alt, '', 'eager')}
+          </a>
+        `
+        )
+        .join('');
+
+      heroDots.innerHTML = ESELIC_ASSETS.heroBanners
+        .map(
+          (_, i) =>
+            `<button type="button" class="carousel-dot ${i === 0 ? 'is-active' : ''}" aria-label="Go to slide ${i + 1}"></button>`
+        )
+        .join('');
+
+      initScrollCarousel({
+        track: heroTrack,
+        prevBtn: document.getElementById('hero-prev'),
+        nextBtn: document.getElementById('hero-next'),
+        dotsContainer: heroDots,
+        itemSelector: '.hero-slide'
+      });
+
+      const trustItems = [
+        { icon: ESELIC_SVGS.trustShipping, label: 'WORLDWIDE SHIPPING' },
+        { icon: ESELIC_SVGS.trustReturns, label: '30-DAY RETURNS' },
+        { icon: ESELIC_SVGS.trustSecure, label: 'SECURE PAYMENT' },
+        { icon: ESELIC_SVGS.trustSupport, label: '24/7 SUPPORT' }
+      ];
+      document.getElementById('section-14').innerHTML = trustItems
+        .map(
+          (item) => `
+          <div class="trust-item">
+            <span class="trust-item__icon">${item.icon}</span>
+            <span class="trust-item__label">${item.label}</span>
+          </div>
+        `
+        )
+        .join('');
+
+      const bsTrack = document.getElementById('bestsellers-track');
+      const bsDots = document.getElementById('bs-dots');
+      document.getElementById('bs-prev').innerHTML = ESELIC_SVGS.chevronLeft;
+      document.getElementById('bs-next').innerHTML = ESELIC_SVGS.chevronRight;
+
+      bsTrack.innerHTML = BEST_SELLERS.map((prod, idx) => {
+        const slidesHtml = prod.images
+          .map(
+            (imgUrl) => `
+            <a href="product.html?slug=${prod.slug}" class="card-gallery__slide">
+              ${buildImgTag(imgUrl, prod.title, '', idx < 3 ? 'eager' : 'lazy')}
+            </a>
+          `
+          )
+          .join('');
+
+        const dotsHtml = prod.images
+          .map(
+            (_, dIdx) =>
+              `<button type="button" class="card-gallery__dot ${dIdx === 0 ? 'is-active' : ''}" aria-label="Image ${dIdx + 1}"></button>`
+          )
+          .join('');
+
+        return `
+          <article class="product-card" data-product-slug="${prod.slug}">
+            <div class="card-gallery" data-inner-gallery>
+              <div class="card-gallery__track">${slidesHtml}</div>
+              <button type="button" class="carousel-arrow carousel-arrow--sm carousel-arrow--prev" data-inner-prev aria-label="Previous image">${ESELIC_SVGS.chevronLeft}</button>
+              <button type="button" class="carousel-arrow carousel-arrow--sm carousel-arrow--next" data-inner-next aria-label="Next image">${ESELIC_SVGS.chevronRight}</button>
+              <div class="card-gallery__dots" data-inner-dots>${dotsHtml}</div>
+            </div>
+
+            <div class="product-card__body">
+              <a href="product.html?slug=${prod.slug}" class="product-card__title">${prod.title}</a>
+              <div class="product-card__rating">
+                ${buildStarsHtml(5)}
+                <span class="product-card__reviews">${prod.reviews} reviews</span>
+              </div>
+              <div class="product-card__prices">
+                <span class="price-compare" data-usd="${prod.compareAt}">${formatMoney(prod.compareAt)}</span>
+                <span class="price-sale" data-usd="${prod.price}">${formatMoney(prod.price)}</span>
+              </div>
+              <button type="button" class="btn-primary" data-buy-now="${prod.slug}">Buy now</button>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      bsDots.innerHTML = BEST_SELLERS.map(
+        (_, i) =>
+          `<button type="button" class="carousel-dot ${i === 0 ? 'is-active' : ''}" aria-label="Show product ${i + 1}"></button>`
+      ).join('');
+
+      initScrollCarousel({
+        track: bsTrack,
+        prevBtn: document.getElementById('bs-prev'),
+        nextBtn: document.getElementById('bs-next'),
+        dotsContainer: bsDots,
+        itemSelector: '.product-card'
+      });
+
+      document.querySelectorAll('[data-inner-gallery]').forEach((gallery) => {
+        initScrollCarousel({
+          track: gallery.querySelector('.card-gallery__track'),
+          prevBtn: gallery.querySelector('[data-inner-prev]'),
+          nextBtn: gallery.querySelector('[data-inner-next]'),
+          dotsContainer: gallery.querySelector('[data-inner-dots]'),
+          itemSelector: '.card-gallery__slide'
+        });
+      });
+
+      document.querySelectorAll('[data-buy-now]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          addToCart(btn.dataset.buyNow);
+        });
+      });
+
+      const mediaWrap = document.getElementById('why-love-media');
+      document.getElementById('why-love-play')?.addEventListener('click', () => {
+        mediaWrap.innerHTML = `
+          <iframe
+            class="why-love__iframe"
+            src="https://www.youtube.com/embed/${ESELIC_ASSETS.youtubeId}?autoplay=1&mute=1&loop=1&playlist=${ESELIC_ASSETS.youtubeId}"
+            title="Why You'll Love EseLic"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+          ></iframe>
+        `;
+      });
+
+      const features = [
+        { icon: ESELIC_ASSETS.featureIcons.click, title: 'Satisfying Click', desc: "Crisp mechanical feedback that's insanely satisfying." },
+        { icon: ESELIC_ASSETS.featureIcons.focus, title: 'Focus Booster', desc: 'Stay focused during work, study or gaming.' },
+        { icon: ESELIC_ASSETS.featureIcons.stress, title: 'Stress Relief', desc: 'Helps reduce anxiety and keep your hands busy.' },
+        { icon: ESELIC_ASSETS.featureIcons.pocket, title: 'Pocket Friendly', desc: 'Small, lightweight and easy to carry anywhere.' }
+      ];
+      document.getElementById('why-love-grid').innerHTML = features
+        .map(
+          (f) => `
+          <div class="feature-item">
+            ${buildImgTag(f.icon, f.title, 'feature-item__icon')}
+            <div>
+              <h3 class="feature-item__title">${f.title}</h3>
+              <p class="feature-item__desc">${f.desc}</p>
+            </div>
+          </div>
+        `
+        )
+        .join('');
+
+      const testimonials = [
+        { quote: "The clicks are so satisfying.I can't stop using it!", author: 'Author' },
+        { quote: 'Perfect for work, Helps me stay calm and focused.', author: 'Author' },
+        { quote: 'High quality and super addictive!', author: 'Author' }
+      ];
+      document.getElementById('testimonials-grid').innerHTML = testimonials
+        .map(
+          (t) => `
+          <article class="testimonial-card">
+            <div class="testimonial-card__top">
+              <div class="testimonial-card__stars">${ESELIC_SVGS.star.repeat(5)}</div>
+              ${ESELIC_SVGS.quote}
+            </div>
+            <p class="testimonial-card__text">${t.quote}</p>
+            <div class="testimonial-card__author">${t.author}</div>
+          </article>
+        `
+        )
+        .join('');
+
+      document.getElementById('community-gallery').innerHTML = ESELIC_ASSETS.communityPhotos
+        .map((photo) => `<div class="community-photo">${buildImgTag(photo.src, photo.alt)}</div>`)
+        .join('');
+
+      document.getElementById('community-socials').innerHTML = `
+        <a href="#section-10" class="social-stat" onclick="event.preventDefault();showToast('Instagram @eselic — 17K followers');">
+          ${buildImgTag(ESELIC_ASSETS.socials.instagram, 'Instagram', 'social-stat__icon')}
+          <span class="social-stat__label">17K followers</span>
+        </a>
+        <a href="#section-10" class="social-stat" onclick="event.preventDefault();showToast('Facebook EseLic — 70K followers');">
+          ${buildImgTag(ESELIC_ASSETS.socials.facebook, 'Facebook', 'social-stat__icon')}
+          <span class="social-stat__label">70K followers</span>
+        </a>
+      `;
+    })();
+  </script>
+</body>
+</html>

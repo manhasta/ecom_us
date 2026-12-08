@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catalog Page — EseLic</title>
+  <meta name="description" content="Explore all fidget keychains and novelty gifts at EseLic." />
+  <link rel="icon" href="https://cdn.bettamax.com/prod/2026-07-06/OO3KFW-dasdasdasd-removebg-preview.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;1,400&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="btm-storefront-root">
+    <div id="site-header-mount"></div>
+
+    <main>
+      <section class="catalog-section">
+        <h1 class="page-title">Product</h1>
+        <div class="catalog-grid" id="catalog-grid"></div>
+        <div class="catalog-view-more-wrap" id="view-more-wrap">
+          <button type="button" class="btn-outline" id="view-more-btn">View more</button>
+        </div>
+      </section>
+
+      <section class="inline-newsletter">
+        <div class="inline-newsletter__inner">
+          <h2 class="inline-newsletter__title">Subscribe to our emails</h2>
+          <p class="inline-newsletter__sub">Join our email list for exclusive offers and the latest news.</p>
+          <form class="inline-newsletter__form" id="catalog-newsletter-form">
+            <input type="email" placeholder="Email" required aria-label="Email" />
+            <button type="submit">Submit</button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <div id="site-footer-mount"></div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script>
+    (function initCatalogPage() {
+      renderSiteChrome('catalog');
+      const catalogList = [...CATALOG_PRODUCTS, ...BEST_SELLERS];
+      let visibleCount = 8;
+
+      const gridEl = document.getElementById('catalog-grid');
+      const viewMoreBtn = document.getElementById('view-more-btn');
+      const viewMoreWrap = document.getElementById('view-more-wrap');
+
+      function renderGrid() {
+        const items = catalogList.slice(0, visibleCount);
+        gridEl.innerHTML = items
+          .map((p) => {
+            const ratingHtml =
+              p.reviews > 0
+                ? `<div class="product-card__rating">${buildStarsHtml(5)}<span class="product-card__reviews">${p.reviews} reviews</span></div>`
+                : `<div class="product-card__rating"></div>`;
+
+            return `
+              <article class="catalog-card">
+                <a href="product.html?slug=${p.slug}" class="catalog-card__img-wrap">
+                  ${buildImgTag(p.images[0], p.title)}
+                </a>
+                <a href="product.html?slug=${p.slug}" class="catalog-card__title">${p.title}</a>
+                ${ratingHtml}
+                <div class="product-card__prices" style="margin-bottom:14px;">
+                  <span class="price-compare" data-usd="${p.compareAt}" ${p.compareAtMax ? `data-usd-max="${p.compareAtMax}"` : ''}>${formatPriceRange(p.compareAt, p.compareAtMax)}</span>
+                  <span class="price-sale" data-usd="${p.price}" ${p.priceMax ? `data-usd-max="${p.priceMax}"` : ''}>${formatPriceRange(p.price, p.priceMax)}</span>
+                </div>
+                <a href="product.html?slug=${p.slug}" class="btn-primary" style="font-size:14px;padding:10px 14px;border-radius:10px;">Choose option</a>
+              </article>
+            `;
+          })
+          .join('');
+        viewMoreWrap.style.display = visibleCount >= catalogList.length ? 'none' : 'block';
+      }
+
+      viewMoreBtn.addEventListener('click', () => {
+        visibleCount = Math.min(visibleCount + 8, catalogList.length);
+        renderGrid();
+      });
+
+      document.getElementById('catalog-newsletter-form')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        showToast('Subscribed! Watch your inbox for exclusive EseLic offers.');
+        e.target.reset();
+      });
+
+      renderGrid();
+    })();
+  </script>
+</body>
+</html>

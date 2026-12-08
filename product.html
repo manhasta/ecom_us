@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Detail — EseLic</title>
+  <link rel="icon" href="https://cdn.bettamax.com/prod/2026-07-06/OO3KFW-dasdasdasd-removebg-preview.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;1,400&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="btm-storefront-root">
+    <div id="site-header-mount"></div>
+
+    <main>
+      <section class="pdp-hero" id="hero-section">
+        <div class="pdp-gallery">
+          <div class="pdp-gallery__main" id="pdp-main-wrap">
+            <img id="pdp-main-img" src="" alt="" />
+            <button type="button" class="carousel-arrow carousel-arrow--prev" id="pdp-prev" aria-label="Previous image"></button>
+            <button type="button" class="carousel-arrow carousel-arrow--next" id="pdp-next" aria-label="Next image"></button>
+          </div>
+          <div class="pdp-gallery__thumbs" id="pdp-thumbs"></div>
+        </div>
+
+        <div class="pdp-info">
+          <h1 class="pdp-info__title" id="pdp-title"></h1>
+          <div class="pdp-info__rating">
+            <span id="pdp-stars"></span>
+            <span class="product-card__reviews" id="pdp-review-count"></span>
+          </div>
+
+          <div class="pdp-info__price-row">
+            <span class="pdp-info__sale" id="pdp-sale-price"></span>
+            <span class="pdp-info__compare" id="pdp-compare-price"></span>
+            <span class="pdp-info__save-pill" id="pdp-save-pill"></span>
+          </div>
+
+          <p class="pdp-info__tagline" id="pdp-tagline"></p>
+
+          <div class="pdp-callout">
+            <ul id="pdp-highlights"></ul>
+          </div>
+
+          <label class="pdp-label">Option</label>
+          <div class="pdp-variants" id="pdp-variants"></div>
+
+          <label class="pdp-label" for="pdp-qty-input">Quantity</label>
+          <div class="qty-stepper">
+            <button type="button" id="pdp-qty-dec" aria-label="Decrease quantity">−</button>
+            <input type="number" id="pdp-qty-input" value="1" min="1" max="99" />
+            <button type="button" id="pdp-qty-inc" aria-label="Increase quantity">+</button>
+          </div>
+
+          <div class="pdp-cta-stack">
+            <button type="button" class="btn-primary" id="pdp-buy-now">Buy now</button>
+            <button type="button" class="btn-secondary" id="pdp-add-cart">Add to Cart</button>
+          </div>
+
+          <div class="pdp-micro-trust">
+            <span>🚚 Worldwide Shipping</span>
+            <span>🔄 30-Day Returns</span>
+            <span>🔒 Secure Checkout</span>
+          </div>
+
+          <div class="accordion-item is-open">
+            <button type="button" class="accordion-trigger" data-acc-trigger>
+              <span>SPECIFICATIONS</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="accordion-body">
+              <ul class="spec-list">
+                <li><strong>Function:</strong> Realistic Croaking Sound &amp; LED Light</li>
+                <li><strong>Power Source:</strong> USB Rechargeable</li>
+                <li><strong>Material:</strong> Durable Plastic</li>
+                <li><strong>Color:</strong> Yellow</li>
+                <li><strong>Dimensions:</strong> 3 × 3 × 5.5 cm (1.18 × 1.18 × 2.17 in)</li>
+                <li><strong>Weight:</strong> Lightweight &amp; Portable</li>
+                <li><strong>Recommended Use:</strong> Keychain, Backpack Charm, Desk Toy, Fidget Toy</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="pdp-features-strip" id="pdp-features-strip"></section>
+      <section class="pdp-story" id="pdp-story"></section>
+
+      <section class="compare-section">
+        <h2>Why Choose Eselic?</h2>
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th style="text-align:left;">Feature</th>
+              <th class="col-eselic">Eselic</th>
+              <th>Others</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>USB Rechargeable</td><td><span class="compare-check">✓</span></td><td><span class="compare-cross">✕</span></td></tr>
+            <tr><td>Realistic Croaking Sound</td><td><span class="compare-check">✓</span></td><td><span class="compare-cross">✕</span></td></tr>
+            <tr><td>Built-In LED Light</td><td><span class="compare-check">✓</span></td><td><span class="compare-cross">✕</span></td></tr>
+            <tr><td>Compact Pocket Size</td><td><span class="compare-check">✓</span></td><td><span class="compare-check">✓</span></td></tr>
+            <tr><td>Ready to Gift</td><td><span class="compare-check">✓</span></td><td><span class="compare-cross">✕</span></td></tr>
+          </tbody>
+        </table>
+        <a href="#hero-section" class="btn-primary" style="max-width:240px;margin:0 auto 10px;">SHOP NOW</a>
+        <p style="font-size:13px;color:#4a4a4a;">30-day money-back guarantee included</p>
+      </section>
+
+      <section class="pdp-faq">
+        <h2>Frequently Asked Questions</h2>
+        <div id="pdp-faq-list"></div>
+      </section>
+
+      <section class="pdp-reviews">
+        <div class="pdp-reviews__header">
+          <div class="pdp-reviews__score">5.0 <span style="font-size:18px;color:#828282;">/5.0</span></div>
+          <div id="pdp-reviews-stars" style="margin:6px 0;"></div>
+          <p style="font-size:14px;color:#4a4a4a;" id="pdp-reviews-total">Total 6 reviews</p>
+        </div>
+        <div class="pdp-reviews__grid" id="pdp-reviews-grid"></div>
+        <div style="text-align:center;margin-top:24px;">
+          <button type="button" class="btn-outline" id="reviews-see-more">See more</button>
+        </div>
+      </section>
+    </main>
+
+    <div class="sticky-atc" id="sticky-atc">
+      <div class="sticky-atc__inner">
+        <div class="sticky-atc__product">
+          <img id="sticky-thumb" src="" alt="" />
+          <div class="sticky-atc__title" id="sticky-title"></div>
+        </div>
+        <div class="sticky-atc__controls">
+          <select class="sticky-atc__select" id="sticky-variant-select" aria-label="Select option"></select>
+          <button type="button" class="sticky-atc__btn" id="sticky-add-btn">Add to cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="site-footer-mount"></div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script>
+    (function initProductPage() {
+      renderSiteChrome('');
+
+      const params = new URLSearchParams(window.location.search);
+      const slug = params.get('slug') || 'croaking-frog';
+      const product = ALL_PRODUCTS.find((p) => p.slug === slug) || BEST_SELLERS[0];
+
+      document.title = `${product.title} — EseLic`;
+
+      const variants = product.variants || [
+        { label: 'Buy 1', price: product.price, compareAt: product.compareAt },
+        { label: 'Buy 2 (Save 15%)', price: +(product.price * 1.7).toFixed(2), compareAt: +(product.compareAt * 2).toFixed(2) },
+        { label: 'Buy 3 (Best Value)', price: +(product.price * 2.3).toFixed(2), compareAt: +(product.compareAt * 3).toFixed(2) }
+      ];
+
+      let activeImageIdx = 0;
+      let activeVariantIdx = 0;
+      let qty = 1;
+
+      const images = product.images && product.images.length ? product.images : [BEST_SELLERS[0].images[0]];
+
+      const mainImg = document.getElementById('pdp-main-img');
+      const thumbsEl = document.getElementById('pdp-thumbs');
+      document.getElementById('pdp-prev').innerHTML = ESELIC_SVGS.chevronLeft;
+      document.getElementById('pdp-next').innerHTML = ESELIC_SVGS.chevronRight;
+
+      function updateMainImg(idx) {
+        activeImageIdx = (idx + images.length) % images.length;
+        const url = images[activeImageIdx];
+        mainImg.dataset.triedFallback = '';
+        mainImg.src = url;
+        mainImg.alt = product.title;
+        mainImg.onerror = () => {
+          if (!mainImg.dataset.triedFallback) {
+            mainImg.dataset.triedFallback = '1';
+            mainImg.src = getProxyUrl(url, 1200);
+          }
+        };
+        thumbsEl.querySelectorAll('.pdp-thumb').forEach((btn, i) => {
+          btn.classList.toggle('is-active', i === activeImageIdx);
+        });
+      }
+
+      thumbsEl.innerHTML = images
+        .slice(0, 5)
+        .map(
+          (url, i) => `
+          <button type="button" class="pdp-thumb ${i === 0 ? 'is-active' : ''}" data-thumb-idx="${i}" aria-label="View image ${i + 1}">
+            ${buildImgTag(url, product.title)}
+          </button>
+        `
+        )
+        .join('');
+
+      thumbsEl.querySelectorAll('.pdp-thumb').forEach((btn) =>
+        btn.addEventListener('click', () => updateMainImg(Number(btn.dataset.thumbIdx)))
+      );
+      document.getElementById('pdp-prev').addEventListener('click', () => updateMainImg(activeImageIdx - 1));
+      document.getElementById('pdp-next').addEventListener('click', () => updateMainImg(activeImageIdx + 1));
+      updateMainImg(0);
+
+      document.getElementById('pdp-title').textContent = product.title;
+      document.getElementById('pdp-stars').innerHTML = buildStarsHtml(5);
+      document.getElementById('pdp-review-count').textContent = `${product.reviews || 6} reviews`;
+      document.getElementById('pdp-tagline').textContent =
+        product.tagline || 'Crisp tactile mechanical switch clicker engineered for stress relief and daily focus.';
+
+      const highlights = product.highlights || BEST_SELLERS[0].highlights;
+      document.getElementById('pdp-highlights').innerHTML = highlights.map((h) => `<li>${h}</li>`).join('');
+
+      const variantsEl = document.getElementById('pdp-variants');
+      const stickySelect = document.getElementById('sticky-variant-select');
+
+      function renderPrices() {
+        const v = variants[activeVariantIdx];
+        document.getElementById('pdp-sale-price').textContent = formatMoney(v.price);
+        document.getElementById('pdp-compare-price').textContent = formatMoney(v.compareAt);
+        const pct = Math.max(10, Math.round((1 - v.price / v.compareAt) * 100));
+        document.getElementById('pdp-save-pill').textContent = `SAVE ${pct}%`;
+
+        stickySelect.innerHTML = variants
+          .map(
+            (opt, i) =>
+              `<option value="${i}" ${i === activeVariantIdx ? 'selected' : ''}>${opt.label} - ${formatMoney(opt.price)}</option>`
+          )
+          .join('');
+      }
+
+      variantsEl.innerHTML = variants
+        .map(
+          (v, i) =>
+            `<button type="button" class="variant-pill ${i === 0 ? 'is-selected' : ''}" data-var-idx="${i}">${v.label}</button>`
+        )
+        .join('');
+
+      variantsEl.querySelectorAll('.variant-pill').forEach((pill) => {
+        pill.addEventListener('click', () => {
+          activeVariantIdx = Number(pill.dataset.varIdx);
+          variantsEl.querySelectorAll('.variant-pill').forEach((p, i) => p.classList.toggle('is-selected', i === activeVariantIdx));
+          renderPrices();
+        });
+      });
+
+      stickySelect.addEventListener('change', (e) => {
+        activeVariantIdx = Number(e.target.value);
+        variantsEl.querySelectorAll('.variant-pill').forEach((p, i) => p.classList.toggle('is-selected', i === activeVariantIdx));
+        renderPrices();
+      });
+
+      StoreState.listeners.push(renderPrices);
+      renderPrices();
+
+      const qtyInput = document.getElementById('pdp-qty-input');
+      document.getElementById('pdp-qty-dec').addEventListener('click', () => {
+        qty = Math.max(1, qty - 1);
+        qtyInput.value = qty;
+      });
+      document.getElementById('pdp-qty-inc').addEventListener('click', () => {
+        qty = Math.min(99, qty + 1);
+        qtyInput.value = qty;
+      });
+      qtyInput.addEventListener('change', () => {
+        qty = Math.max(1, Math.min(99, parseInt(qtyInput.value, 10) || 1));
+        qtyInput.value = qty;
+      });
+
+      function triggerAdd(goCheckout = false) {
+        const v = variants[activeVariantIdx];
+        addToCart(product.slug, v.label, qty, v.price, {
+          compareAt: v.compareAt,
+          redirectToCheckout: goCheckout
+        });
+      }
+      document.getElementById('pdp-add-cart').addEventListener('click', () => triggerAdd(false));
+      document.getElementById('pdp-buy-now').addEventListener('click', () => triggerAdd(true));
+      document.getElementById('sticky-add-btn').addEventListener('click', () => triggerAdd(false));
+
+      const stickyThumb = document.getElementById('sticky-thumb');
+      stickyThumb.src = images[0];
+      stickyThumb.onerror = () => {
+        stickyThumb.src = getProxyUrl(images[0], 300);
+      };
+      document.getElementById('sticky-title').textContent = product.title;
+
+      const stickyBar = document.getElementById('sticky-atc');
+      window.addEventListener('scroll', () => {
+        stickyBar.classList.toggle('is-visible', window.scrollY > 560);
+      });
+
+      document.getElementById('pdp-features-strip').innerHTML = [
+        { icon: ESELIC_ASSETS.featureIcons.click, title: 'Satisfying Click', desc: "Crisp mechanical feedback that's insanely satisfying." },
+        { icon: ESELIC_ASSETS.featureIcons.focus, title: 'Focus Booster', desc: 'Stay focused during work, study or gaming.' },
+        { icon: ESELIC_ASSETS.featureIcons.stress, title: 'Stress Relief', desc: 'Helps reduce anxiety and keep your hands busy.' },
+        { icon: ESELIC_ASSETS.featureIcons.pocket, title: 'Pocket Friendly', desc: 'Small, lightweight and easy to carry anywhere.' }
+      ]
+        .map((f) => `<div class="pdp-feature-box">${buildImgTag(f.icon, f.title)}<h3>${f.title}</h3><p>${f.desc}</p></div>`)
+        .join('');
+
+      const storyData = [
+        { title: 'Bring a Tiny Frog Friend Everywhere', text: 'Clip it onto your keys, backpack, purse, or pencil case. Lightweight and durable so your favorite tactile fidget goes wherever life takes you.', img: images[0] },
+        { title: 'A Little Fun, Anytime, Anywhere', text: 'Every press delivers an irresistibly crisp response paired with playful feedback that keeps restless hands calm and minds focused.', img: images[1] || images[0] },
+        { title: 'USB Rechargeable for Everyday Fun', text: 'Skip the hassle of hunting for tiny coin batteries. Just plug in with a standard USB cable whenever you need a quick top-up.', img: images[2] || images[0] },
+        { title: 'The Perfect Little Gift for Frog Lovers', text: 'Whether for birthdays, desk mates, students, or anyone who loves quirky mechanical clickers, it brings instant smiles out of the box.', img: images[3] || images[0] }
+      ];
+
+      document.getElementById('pdp-story').innerHTML = storyData
+        .map(
+          (s, i) => `
+          <div class="story-row ${i % 2 === 1 ? 'story-row--reverse' : ''}">
+            <div class="story-row__media">${buildImgTag(s.img, s.title)}</div>
+            <div class="story-row__text"><h3>${s.title}</h3><p>${s.text}</p></div>
+          </div>
+        `
+        )
+        .join('');
+
+      const faqs = [
+        { q: 'How does the frog make its croaking sound?', a: 'Simply press the frog to activate its realistic croaking sound and built-in LED light for a fun, interactive experience.' },
+        { q: 'Does it require batteries?', a: 'No. The keychain is USB rechargeable, so you can easily recharge it whenever needed without replacing disposable batteries.' },
+        { q: 'Can I attach it to my backpack or keys?', a: 'Yes! Its compact, lightweight design makes it perfect for attaching to keys, backpacks, handbags, purses, or other everyday accessories.' },
+        { q: 'Is it suitable as a gift?', a: 'Absolutely. Its cute design, realistic sound, and playful features make it a fun gift for frog lovers, animal enthusiasts, students, friends, and family.' }
+      ];
+
+      document.getElementById('pdp-faq-list').innerHTML = faqs
+        .map(
+          (f, i) => `
+          <div class="accordion-item ${i === 0 ? 'is-open' : ''}">
+            <button type="button" class="accordion-trigger" data-acc-trigger>
+              <span>${f.q}</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="accordion-body">${f.a}</div>
+          </div>
+        `
+        )
+        .join('');
+
+      document.querySelectorAll('[data-acc-trigger]').forEach((btn) => {
+        btn.addEventListener('click', () => btn.closest('.accordion-item').classList.toggle('is-open'));
+      });
+
+      document.getElementById('pdp-reviews-stars').innerHTML = buildStarsHtml(5);
+      let shownReviews = 3;
+      const reviewsGrid = document.getElementById('pdp-reviews-grid');
+      const seeMoreBtn = document.getElementById('reviews-see-more');
+
+      function renderReviews() {
+        reviewsGrid.innerHTML = PDP_REVIEWS.slice(0, shownReviews)
+          .map(
+            (r) => `
+            <article class="review-box">
+              <div class="review-box__head">
+                <span class="review-box__name">${r.name}</span>
+                <span class="review-box__verified">✓ Verified Buyer</span>
+              </div>
+              ${buildStarsHtml(5)}
+              <p class="review-box__text">${r.text}</p>
+            </article>
+          `
+          )
+          .join('');
+        seeMoreBtn.style.display = shownReviews >= PDP_REVIEWS.length ? 'none' : 'inline-flex';
+      }
+      seeMoreBtn.addEventListener('click', () => {
+        shownReviews = PDP_REVIEWS.length;
+        renderReviews();
+      });
+      renderReviews();
+    })();
+  </script>
+</body>
+</html>
